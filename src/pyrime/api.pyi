@@ -161,16 +161,16 @@ class API:
         )
         api.initialize(p_traits)
 
-    def finalize(self) -> int:
+    def finalize(self) -> None:
         r"""Finalize.
 
         :param self:
-        :rtype: int
+        :rtype: None
         """
         api: RimeApi = c.cast(
             c.pointer[RimeApi], PyLong_AsVoidPtr(self.address)
         )[0]
-        return api.finalize()
+        api.finalize()
 
     def create_session(self) -> int:
         r"""Create session.
