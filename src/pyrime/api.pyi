@@ -42,7 +42,7 @@ class Traits:
             for dir in site_data_dir("rime-data", multipath=True).split(":")
             if os.path.isdir(dir)
         ),
-        "/sdcard/rime-data",
+        os.path.join(os.getenv("PREFIX", "/usr"), "share/rime-data"),
     )
     user_data_dir: str = next(
         (
